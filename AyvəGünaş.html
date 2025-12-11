@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gün / Ay – Parametrlərlə Buludlar</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: Poppins, sans-serif;
+        background: linear-gradient(to bottom, #050826 45%, #6ecaff 100%);
+    }
+
+    @keyframes spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+
+ 
+    .sun {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff176 0%, #ffd44d 50%, #ffb300 100%);
+        bottom: 8%;      
+        left: 60%;      
+        box-shadow: 
+            0 0 70px rgba(255,200,0,0.8),
+            0 0 120px rgba(255,220,0,0.5),
+            0 0 180px rgba(255,200,0,0.3);
+        animation: spin 14s linear infinite;
+        z-index: 10;
+    }
+
+    
+    .moon {
+        position: absolute;
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffffff 0%, #e6e8f0 70%, #cfd1d8 100%);
+        top: 5%;         
+        left: 15%;       
+        box-shadow: 
+            0 0 45px rgba(255,255,255,0.8),
+            0 0 90px rgba(255,255,255,0.5),
+            0 0 130px rgba(220,220,255,0.3);
+        animation: spin 22s linear infinite;
+        z-index: 10;
+    }
+
+ 
+    .star {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: white;
+        opacity: 0.85;
+        animation: twinkle 2s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+        0% { opacity: 0.3; }
+        50% { opacity: 1; }
+        100% { opacity: 0.3; }
+    }
+
+   
+    .shooting-star {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: white;
+        box-shadow: 0 0 8px white;
+        opacity: 0.9;
+        animation: shoot 1.4s linear infinite;
+    }
+
+    @keyframes shoot {
+        0%   { transform: translate(0,0); opacity:1; }
+        100% { transform: translate(250px,-250px); opacity:0; }
+    }
+
+    
+    .cloud {
+        position: absolute;
+        background: #ffffffdd; 
+        border-radius: 50px;
+        z-index: 5;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="sun"></div>
+<div class="moon"></div>
+
+<script>
+   
+    for (let i = 0; i < 80; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        
+        let x, y;
+        do {
+            x = Math.random() * 100;
+            y = Math.random() * 40 + 5;
+        } while (
+            (x > 55 && x < 75 && y > 8 && y < 23) ||  // Günəş
+            (x > 10 && x < 30 && y > 5 && y < 20)     // Ay
+        );
+
+        s.style.left = x + "%";
+        s.style.top = y + "%";
+        document.body.appendChild(s);
+    }
+
+   
+    function createShootingStar() {
+        const s = document.createElement('div');
+        s.className = 'shooting-star';
+        let x, y;
+        do {
+            x = Math.random() * 100;
+            y = Math.random() * 40 + 5;
+        } while (
+            (x > 55 && x < 75 && y > 8 && y < 23) ||  // Günəş
+            (x > 10 && x < 30 && y > 5 && y < 20)     // Ay
+        );
+        s.style.left = x + "%";
+        s.style.top = y + "%";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1500);
+    }
+    setInterval(createShootingStar, 1200 + Math.random() * 1000);
+
+ 
+    const cloudParams = {
+        cloudCount: 70,       
+        minWidth: 60,        
+        maxWidth: 140,        
+        minHeight: 25,        
+        maxHeight: 40,         
+        minBottom: 5,          
+        maxBottom: 30,        
+        minLeft: 5,           
+        maxLeft: 70,          
+    };
+
+    for (let i = 0; i < cloudParams.cloudCount; i++) {
+        const c = document.createElement('div');
+        c.className = 'cloud';
+        c.style.width = (cloudParams.minWidth + Math.random() * (cloudParams.maxWidth - cloudParams.minWidth)) + "px";
+        c.style.height = (cloudParams.minHeight + Math.random() * (cloudParams.maxHeight - cloudParams.minHeight)) + "px";
+        c.style.bottom = (cloudParams.minBottom + Math.random() * (cloudParams.maxBottom - cloudParams.minBottom)) + "%";
+        c.style.left = (cloudParams.minLeft + Math.random() * (cloudParams.maxLeft - cloudParams.minLeft)) + "%";
+        document.body.appendChild(c);
+    }
+
+</script>
+
+</body>
+</html>
